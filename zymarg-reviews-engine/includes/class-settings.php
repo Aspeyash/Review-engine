@@ -68,6 +68,14 @@ class Settings {
 			'reviews_customer_reply_moderation' => 'publish',
 			'reviews_my_account_button'         => true,
 
+			// Reply limits. 0 means unlimited, which is how replies behaved before
+			// these settings existed, so upgrading imposes no new cap.
+			'reviews_customer_replies_per_review' => 0,
+			'reviews_seller_replies_per_review'   => 0,
+			'reviews_reply_rate_limit'            => 5,
+			'reviews_reply_rate_minutes'          => 10,
+			'reviews_reply_rate_sellers'          => false,
+
 			// -- Review form --
 			'reviews_form_visibility'          => 'gated',
 			'reviews_form_heading'             => 'Write a Review',
@@ -184,6 +192,11 @@ class Settings {
 			'reviews_window_days'       => array( 0, 365 ),
 			'reviews_reports_threshold' => array( 2, 100 ),
 			'reviews_cache_ttl'         => array( 0, 86400 ),
+
+			'reviews_customer_replies_per_review' => array( 0, 50 ),
+			'reviews_seller_replies_per_review'   => array( 0, 50 ),
+			'reviews_reply_rate_limit'            => array( 0, 100 ),
+			'reviews_reply_rate_minutes'          => array( 1, 1440 ),
 		);
 	}
 

@@ -431,7 +431,14 @@ $render_stars = function ( $rating, $size_class = '' ) {
 										</div>
 									<?php endif; ?>
 
-									<?php if ( $can_reply && ! empty( $review['id'] ) ) : ?>
+									<?php
+									// Per-review allowance is checked per card, so the form
+									// disappears once this user has used up their replies.
+									$card_can_reply = $can_reply
+										&& ! empty( $review['id'] )
+										&& $zsp_perms::can_reply_to( (int) $review['id'], $reply_product );
+									?>
+									<?php if ( $card_can_reply ) : ?>
 										<button type="button" class="zymarg-btn-reply-toggle" data-comment-id="<?php echo esc_attr( $review['id'] ); ?>">
 											<?php esc_html_e( 'Reply', 'zymarg-reviews' ); ?>
 										</button>

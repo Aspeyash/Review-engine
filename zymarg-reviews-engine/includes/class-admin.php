@@ -203,6 +203,43 @@ class Admin {
 						],
 					],
 					[
+						'title'  => __( 'How many replies are allowed', 'zymarg-reviews-engine' ),
+						'fields' => [
+							[
+								'key'   => 'reviews_customer_replies_per_review',
+								'type'  => 'number',
+								'label' => __( 'Customer replies per review', 'zymarg-reviews-engine' ),
+								'min'   => 0,
+								'max'   => 50,
+								'desc'  => __( 'How many times one customer may reply to the same review. 0 means unlimited. Replies waiting for approval count towards the total.', 'zymarg-reviews-engine' ),
+							],
+							[
+								'key'   => 'reviews_seller_replies_per_review',
+								'type'  => 'number',
+								'label' => __( 'Seller replies per review', 'zymarg-reviews-engine' ),
+								'min'   => 0,
+								'max'   => 50,
+								'desc'  => __( 'How many times the seller or a shop manager may reply to the same review. 0 means unlimited. Set it to 1 for one official answer per review.', 'zymarg-reviews-engine' ),
+							],
+							[
+								'key'   => 'reviews_reply_rate_limit',
+								'type'  => 'number',
+								'label' => __( 'Flood guard: replies per window', 'zymarg-reviews-engine' ),
+								'min'   => 0,
+								'max'   => 100,
+								'desc'  => __( 'Total replies one user may post across all reviews inside the window below. 0 turns the guard off.', 'zymarg-reviews-engine' ),
+							],
+							[
+								'key'   => 'reviews_reply_rate_minutes',
+								'type'  => 'number',
+								'label' => __( 'Flood guard: window in minutes', 'zymarg-reviews-engine' ),
+								'min'   => 1,
+								'max'   => 1440,
+							],
+							[ 'key' => 'reviews_reply_rate_sellers', 'type' => 'toggle', 'label' => __( 'Apply the flood guard to sellers too', 'zymarg-reviews-engine' ), 'desc' => __( 'Off by default: sellers and shop managers are trusted and answer many reviews in one sitting.', 'zymarg-reviews-engine' ) ],
+						],
+					],
+					[
 						'title'  => __( 'Writing a review', 'zymarg-reviews-engine' ),
 						'fields' => [
 							[ 'key' => 'reviews_my_account_button', 'type' => 'toggle', 'label' => __( 'Show the review button in My Account', 'zymarg-reviews-engine' ), 'desc' => __( 'Adds a Write a Review link to each eligible item on completed orders. Without it a buyer has no way to reach the review form.', 'zymarg-reviews-engine' ) ],

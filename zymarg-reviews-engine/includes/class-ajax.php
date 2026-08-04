@@ -295,8 +295,28 @@ class Ajax {
 			$this->respond( false, __( 'Please write a reply.', 'zymarg-reviews-engine' ) );
 		}
 
-		// Light flood guard on customer replies. Sellers are trusted.
-		if ( $is_customer && ! $this->reply_rate_ok( get_current_user_id() ) ) {
+		// Per-review allowance. Checked here as well as in the template, because
+		// the template only decides what to draw.
+		if ( Permissions::reply_cap_reached( $parent_id, $is_seller ) ) {
+			$cap = Permissions::replies_per_review_cap( $is_seller );
+			$this->respond(
+				false,
+				sprintf(
+					/* translators: %d: number of replies allowed per review. */
+					_n(
+						'You can only leave %d reply on a review.',
+						'You can only leave %d replies on a review.',
+						$cap,
+						'zymarg-reviews-engine'
+					),
+					$cap
+				)
+			);
+		}
+
+		// Flood guard. Applies to customers, and to sellers only if the admin
+		// has opted in.
+		if ( Permissions::rate_limit_applies( $is_seller ) && ! $this->reply_rate_ok( get_current_user_id() ) ) {
 			$this->respond( false, __( 'You are replying too quickly. Please wait a moment.', 'zymarg-reviews-engine' ) );
 		}
 
@@ -386,17 +406,29 @@ class Ajax {
 			return false;
 		}
 
+		$limit   = max( 0, (int) Settings::get( 'reviews_reply_rate_limit', 5 ) );
+		$minutes = max( 1, (int) Settings::get( 'reviews_reply_rate_minutes', 10 ) );
+
+		/**
+		 * Filter the reply ceiling per window.
+		 *
+		 * @param int $limit   Replies allowed per window.
+		 * @param int $user_id Current user ID.
+		 */
+		$limit = (int) apply_filters( 'zymarg_reviews_reply_rate_limit', $limit, $user_id );
+
+		if ( $limit < 1 ) {
+			return true; // Guard disabled.
+		}
+
 		$key   = 'zymarg_reply_rate_' . $user_id;
 		$count = (int) get_transient( $key );
-
-		/** Filter the customer reply ceiling per 10 minute window. */
-		$limit = (int) apply_filters( 'zymarg_reviews_reply_rate_limit', 5, $user_id );
 
 		if ( $count >= $limit ) {
 			return false;
 		}
 
-		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
+		set_transient( $key, $count + 1, $minutes * MINUTE_IN_SECONDS );
 		return true;
 	}
 

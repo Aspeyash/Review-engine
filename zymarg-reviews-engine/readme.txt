@@ -3,7 +3,7 @@ Contributors: zymarg
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 
 The review engine behind the ZYMARG plugins: data, settings, submission, media, moderation and rendering, in one place.
@@ -73,6 +73,15 @@ It is parked until explicitly called for. Three decisions listed in section 10
 of that document must be answered before any code is written.
 
 == Changelog ==
+
+= 1.0.5 — Reply limits are admin settings =
+* New: "Customer replies per review" and "Seller replies per review". How many times one user may reply to the same review. 0 means unlimited. Set the seller value to 1 for exactly one official answer per review.
+* New: The flood guard is now configurable — replies per window, window length in minutes, and whether it applies to sellers as well as customers. 0 replies turns it off.
+* Fix: 1.0.4 hardcoded the guard at five replies per ten minutes, reachable only through a PHP filter. There was no way to change it from the admin screen, and it was a rate limit rather than a per-review cap, so it did not answer "how many times can someone reply".
+* Fix: 1.0.4 exempted sellers and shop managers from any limit at all. They now have their own per-review cap, and can optionally be included in the flood guard.
+* New: Replies awaiting approval count towards a user's allowance, so a moderated account cannot queue an unlimited number.
+* New: The reply form disappears once a user has used up their allowance on a review, instead of offering a form the handler would reject.
+* Note: Both limits default to unlimited, matching how replies behaved in 1.0.4, so upgrading imposes no new cap. The caps are enforced in the AJAX handler as well as in the templates.
 
 = 1.0.4 — Interactions, each behind its own toggle =
 * New: Interactions tab in the settings screen. Every behaviour below has its own switch, so the whole layer can be turned off again without touching markup or losing data.

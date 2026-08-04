@@ -68,9 +68,9 @@ foreach ( $comments as $comment ) :
 		$reply_comments = $perms::sort_reply_comments( $reply_comments );
 	}
 
-	// Who may reply to this particular review?
+	// Who may reply to this particular review, and have they any replies left?
 	$card_product_id = (int) $comment->comment_post_ID;
-	$can_reply       = $perms::can_reply( $card_product_id );
+	$can_reply       = $perms::can_reply_to( $cid, $card_product_id );
 	$reply_nonce     = $can_reply ? wp_create_nonce( 'zymarg_reply_review' ) : '';
 
 	// Initials.
