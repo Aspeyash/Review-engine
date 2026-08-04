@@ -1,0 +1,1198 @@
+/*!
+ * ZYMARG Reviews — Front-end stylesheet
+ * Version: 1.1.2
+ * License: GPL-2.0-or-later
+ *
+ * Variables drive all defaults; Elementor controls override per-widget
+ * by writing inline CSS in the editor. Mobile-first responsive layout.
+ *
+ * No third-party fonts. Cabinet Grotesk and Inter are loaded locally
+ * from the assets/fonts directory. Icons are inline SVG (no icon-font).
+ */
+
+/* ===========================================================================
+ * Local fonts
+ *
+ * The plugin ships @font-face declarations expecting variable-axis WOFF2
+ * files. Drop your font files into assets/fonts/ with these exact names:
+ *   - assets/fonts/CabinetGrotesk-Variable.woff2 (axes: weight 100-900)
+ *   - assets/fonts/Inter-Variable.woff2          (axes: weight 100-900)
+ *
+ * If you only have static weight files, comment-out the variable
+ * declarations below and uncomment the matching static fallbacks.
+ * ======================================================================== */
+
+@font-face {
+	font-family: 'Cabinet Grotesk';
+	src: url('../fonts/CabinetGrotesk-Variable.woff2') format('woff2-variations'),
+	     url('../fonts/CabinetGrotesk-Variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Inter';
+	src: url('../fonts/Inter-Variable.woff2') format('woff2-variations'),
+	     url('../fonts/Inter-Variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* --- Static-weight fallbacks (uncomment if you don't have variable WOFF2) ---
+@font-face { font-family:'Cabinet Grotesk'; src:url('../fonts/CabinetGrotesk-Regular.woff2')   format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Cabinet Grotesk'; src:url('../fonts/CabinetGrotesk-Medium.woff2')    format('woff2'); font-weight:500; font-style:normal; font-display:swap; }
+@font-face { font-family:'Cabinet Grotesk'; src:url('../fonts/CabinetGrotesk-Bold.woff2')      format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Cabinet Grotesk'; src:url('../fonts/CabinetGrotesk-Extrabold.woff2') format('woff2'); font-weight:800; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter';           src:url('../fonts/Inter-Regular.woff2')            format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter';           src:url('../fonts/Inter-SemiBold.woff2')           format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter';           src:url('../fonts/Inter-Bold.woff2')               format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+*/
+
+/* ===== Root design tokens (defaults match the ZYMARG palette) ===== */
+.zymarg-reviews-widget{
+	/* v1.1.13 - inherit the ZYMARG brand tokens defined on .zymarg-single-product.
+	 * The fallbacks keep the widget correct if it is rendered standalone
+	 * (e.g. an Elementor block outside the product template), and every value
+	 * flips automatically under [data-theme="dark"] because the brand tokens do. */
+	--z-primary:var(--zymarg-primary,#9500a5);
+	--z-primary-hover:var(--zymarg-primary-hover,#bd00d1);
+	--z-accent:var(--zymarg-primary-light,#fea9ff);
+	--z-on-primary:#fff;
+	--z-text:var(--zymarg-text,#1a1a2e);
+	--z-text-dim:var(--zymarg-text-muted,#6c757d);
+	--z-surface:var(--zymarg-surface,#ffffff);
+	--z-surface-alt:var(--zymarg-surface-alt,#f8f9fa);
+	--z-border:var(--zymarg-border,#dee2e6);
+	--z-track:var(--zymarg-border,#dee2e6);
+	--z-star:var(--zymarg-warning,#ffc107);
+	--z-star-empty:var(--zymarg-border,#dee2e6);
+	--z-danger:#ba1a1a;
+	--z-success:var(--zymarg-success,#28a745);
+	--z-radius:var(--zymarg-radius-md,12px);
+	--z-radius-sm:var(--zymarg-radius-sm,8px);
+	--z-radius-pill:9999px;
+	--z-shadow:var(--zymarg-shadow,0 4px 20px rgba(149,0,165,.1));
+	--z-shadow-hover:0 8px 24px rgba(149,0,165,.18);
+	--z-gap:24px;
+	--z-stack:16px;
+	--z-stack-sm:8px;
+	--z-stack-lg:32px;
+	--z-fs-display:48px;
+	--z-fs-headline:24px;
+	--z-fs-headline-sm:20px;
+	--z-fs-body:16px;
+	--z-fs-body-sm:14px;
+	--z-fs-label:12px;
+	/* Headers: Cabinet Grotesk; Body: Inter. Both local. System fallbacks
+	 * cover the brief moment before the WOFF2 swaps in (font-display: swap). */
+	--z-font-display:'Cabinet Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+	--z-font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+
+	position:relative;
+	color:var(--z-text);
+	font-family:var(--z-font-body);
+	font-size:var(--z-fs-body);
+	line-height:1.5;
+	box-sizing:border-box;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+.zymarg-reviews-widget *,
+.zymarg-reviews-widget *::before,
+.zymarg-reviews-widget *::after{box-sizing:border-box}
+
+.zymarg-reviews-widget img{max-width:100%;height:auto;display:block}
+
+/* v1.1.13 - dark mode: shadows and status colours that have no brand token */
+[data-theme="dark"] .zymarg-reviews-widget{
+	--z-shadow:0 4px 12px rgba(0,0,0,.45);
+	--z-shadow-hover:0 8px 24px rgba(0,0,0,.55);
+	--z-danger:#ff8a94;
+	--z-success:#4ade80;
+}
+
+/* ===== Background decoration ===== */
+.zymarg-bg-decoration{
+	position:absolute;inset:0;z-index:0;
+	background-size:cover;background-position:center;
+	opacity:.6;pointer-events:none;
+}
+
+/* ===== Container ===== */
+.zymarg-container{
+	position:relative;z-index:1;
+	width:100%;max-width:1280px;
+	margin-left:auto;margin-right:auto;
+	padding:32px;
+	display:flex;flex-direction:column;gap:var(--z-stack-lg);
+}
+
+/* ===== Generic stack helpers ===== */
+.zymarg-stack{display:flex;flex-direction:column;gap:var(--z-stack)}
+
+/* ===== Section titles ===== */
+.zymarg-section-title{
+	font-family:var(--z-font-display);
+	font-size:var(--z-fs-headline-sm);
+	font-weight:600;
+	margin:0 0 var(--z-stack-sm);
+	color:var(--z-text);
+	line-height:1.3;
+}
+
+/* ===== Grid (left/right columns) ===== */
+.zymarg-grid{
+	display:grid;
+	grid-template-columns:1fr;
+	gap:var(--z-gap);
+	--zymarg-gap:var(--z-gap);
+	width:100%;
+}
+/* Prevent grid children from overflowing their track.
+ * Without min-width:0, wide content (long names, wide stars) forces the
+ * grid column to grow past its assigned width, breaking the single-column
+ * stacked layout on mobile. */
+.zymarg-col{
+	min-width:0;
+	width:100%;
+}
+
+/* ===== Summary card ===== */
+.zymarg-summary{
+	background:var(--z-surface);
+	padding:16px;
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius);
+	box-shadow:var(--z-shadow);
+}
+.zymarg-summary-top{
+	display:flex;align-items:center;gap:var(--z-stack-sm);
+	margin-bottom:var(--z-stack);
+}
+.zymarg-avg-rating{
+	font-family:var(--z-font-display);
+	font-size:var(--z-fs-display);
+	font-weight:700;
+	letter-spacing:-.02em;
+	line-height:1;color:var(--z-text);
+}
+.zymarg-summary-stars{display:flex;flex-direction:column;gap:2px}
+.zymarg-summary-count{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text-dim);
+}
+
+/* ===== Stars (SVG-based) =====
+ * The wrapper .zymarg-stars sets font-size; each .zymarg-star is sized
+ * in em so it scales with the parent. SVGs use fill: currentColor, so
+ * Elementor color controls (which set `color: ...` on the star) Just Work.
+ * ============================================================================ */
+.zymarg-stars{
+	display:inline-flex;align-items:center;gap:2px;
+	font-size:18px;line-height:1;
+}
+.zymarg-stars--summary{font-size:24px}
+
+.zymarg-star{
+	display:inline-flex;
+	align-items:center;justify-content:center;
+	position:relative;
+	width:1em;height:1em;
+	line-height:1;
+	color:var(--z-star-empty);
+	background:transparent;border:none;padding:0;margin:0;
+	flex-shrink:0;
+	transition:color .15s,transform .15s;
+}
+.zymarg-star svg{
+	width:100%;height:100%;
+	display:block;
+	fill:currentColor;
+	pointer-events:none;
+}
+.zymarg-star.is-filled{color:var(--z-star);}
+.zymarg-star.is-empty{color:var(--z-star-empty);}
+
+/* Partial fill — outline behind, filled SVG clipped on top. */
+.zymarg-star.is-partial{display:inline-block;}
+.zymarg-star.is-partial .zymarg-star-back,
+.zymarg-star.is-partial .zymarg-star-front{
+	position:absolute;inset:0;
+	display:block;
+	width:100%;height:100%;
+}
+.zymarg-star.is-partial .zymarg-star-back  svg{fill:var(--z-star-empty);}
+.zymarg-star.is-partial .zymarg-star-front svg{fill:var(--z-star);}
+
+/* Rating-input star — single SVG containing both paths;
+ * CSS shows filled/outline based on parent .is-filled/.is-empty class. */
+.zymarg-rating-input .zymarg-star{
+	cursor:pointer;
+	font-size:1.555em; /* ~28px when parent is 18px */
+}
+.zymarg-rating-input .zymarg-star:hover{transform:scale(1.05);}
+.zymarg-rating-input .zymarg-star:focus-visible{
+	outline:2px solid var(--z-primary);
+	outline-offset:2px;
+	border-radius:4px;
+}
+.zymarg-rate-star .zymarg-path-fill,
+.zymarg-rate-star .zymarg-path-out{display:none;}
+.zymarg-rate-star.is-filled .zymarg-path-fill{display:inline;}
+.zymarg-rate-star.is-empty  .zymarg-path-out{display:inline;}
+
+/* ===== Generic SVG icon class ===== */
+.zymarg-icon{
+	display:inline-block;
+	width:1em;height:1em;
+	vertical-align:-0.15em;
+	fill:currentColor;
+	flex-shrink:0;
+}
+
+/* ===== Verified buyer badge ===== */
+.zymarg-verified-badge{
+	display:inline-flex;
+	align-items:center;justify-content:center;
+	width:1em;height:1em;
+	font-size:16px;
+	line-height:1;
+	color:var(--z-primary);
+}
+.zymarg-verified-badge svg{
+	width:100%;height:100%;
+	display:block;
+	fill:currentColor;
+}
+
+/* ===== Breakdown bars ===== */
+.zymarg-bars{display:flex;flex-direction:column;gap:8px}
+.zymarg-bar-row{display:flex;align-items:center;gap:12px}
+.zymarg-bar-label{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text);
+	width:48px;flex-shrink:0;
+}
+.zymarg-bar-track{
+	flex:1;height:8px;
+	background:var(--z-track);
+	border-radius:var(--z-radius-pill);
+	overflow:hidden;
+}
+.zymarg-bar-fill{
+	height:100%;border-radius:var(--z-radius-pill);
+	background-image:linear-gradient(90deg,var(--z-primary) 0%,var(--z-accent) 100%);
+	width:0;
+	animation:zymargFill 1s ease-out forwards;
+}
+.zymarg-bar-pct{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text-dim);
+	width:42px;text-align:right;flex-shrink:0;
+}
+@keyframes zymargFill{from{width:0}to{width:var(--zymarg-target-width,0%)}}
+@media (prefers-reduced-motion: reduce){
+	.zymarg-bar-fill{animation:none;width:var(--zymarg-target-width,0%)}
+}
+
+/* ===== Form ===== */
+.zymarg-form{
+	background:var(--z-surface);
+	padding:16px;
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius);
+	box-shadow:var(--z-shadow);
+}
+.zymarg-form-sub{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text-dim);
+	margin:0 0 var(--z-stack);
+}
+.zymarg-review-form{display:flex;flex-direction:column;gap:var(--z-stack)}
+.zymarg-field{display:flex;flex-direction:column;gap:8px}
+.zymarg-form-label{
+	display:block;
+	font-size:var(--z-fs-label);
+	font-weight:600;letter-spacing:.1em;
+	text-transform:uppercase;color:var(--z-text);
+}
+.zymarg-form input[type="text"],
+.zymarg-form textarea{
+	width:100%;
+	padding:10px 12px;
+	background:var(--z-surface-alt);
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	font-family:var(--z-font-body);
+	font-size:var(--z-fs-body);
+	color:var(--z-text);
+	transition:border-color .15s,box-shadow .15s;
+}
+.zymarg-form textarea{resize:vertical;min-height:96px}
+.zymarg-form input[type="text"]:focus,
+.zymarg-form textarea:focus{
+	outline:none;
+	border-color:var(--z-primary);
+	box-shadow:0 0 0 2px rgba(79,0,208,.18);
+}
+.zymarg-media-field{flex-direction:row;align-items:center;gap:12px}
+.zymarg-media-button{
+	display:inline-flex;align-items:center;gap:6px;
+	padding:8px 14px;
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	background:var(--z-surface);
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text);
+	cursor:pointer;transition:background-color .15s;
+}
+.zymarg-media-button:hover{background:var(--z-surface-alt)}
+.zymarg-media-button .zymarg-icon{font-size:20px;width:1em;height:1em;}
+.zymarg-media-count{font-size:var(--z-fs-body-sm);color:var(--z-text-dim)}
+.zymarg-form-message{font-size:var(--z-fs-body-sm);min-height:1.25em}
+.zymarg-form-message.is-error{color:var(--z-danger)}
+.zymarg-form-message.is-success{color:var(--z-success)}
+
+/* ===== Submit button ===== */
+.zymarg-btn-submit{
+	display:block;width:100%;
+	padding:12px 24px;
+	background:var(--z-primary);
+	color:var(--z-on-primary);
+	border:none;border-radius:var(--z-radius-sm);
+	font-family:var(--z-font-display);
+	font-size:var(--z-fs-headline-sm);
+	font-weight:600;cursor:pointer;
+	box-shadow:0 1px 2px rgba(0,0,0,.05);
+	transition:background-color .2s,box-shadow .2s,transform .1s;
+}
+.zymarg-btn-submit:hover{
+	background:var(--z-primary-hover);
+	box-shadow:0 8px 24px rgba(104,51,234,.15);
+}
+.zymarg-btn-submit:active{transform:translateY(1px)}
+.zymarg-btn-submit:disabled{opacity:.6;cursor:not-allowed}
+
+/* ===== Filters bar ===== */
+.zymarg-filters{
+	display:flex;flex-wrap:wrap;align-items:center;
+	justify-content:space-between;gap:12px;
+	padding:12px;
+	background:var(--z-surface);
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius);
+	box-shadow:var(--z-shadow);
+}
+.zymarg-filter-group{display:flex;gap:8px;flex-wrap:wrap}
+.zymarg-filter-pill{
+	display:inline-flex;align-items:center;gap:4px;
+	padding:8px 16px;
+	border:1px solid var(--z-border);
+	background:transparent;
+	border-radius:var(--z-radius-pill);
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text);cursor:pointer;
+	font-family:var(--z-font-body);
+	transition:background-color .15s,box-shadow .15s,border-color .15s;
+}
+.zymarg-filter-pill .zymarg-icon{font-size:18px;width:1em;height:1em;}
+.zymarg-filter-pill:hover:not(.is-active){background:var(--z-surface-alt)}
+.zymarg-filter-pill.is-active{
+	background:var(--z-primary);
+	color:var(--z-on-primary);
+	border-color:var(--z-primary);
+	font-weight:600;
+	box-shadow:0 1px 2px rgba(0,0,0,.06);
+}
+.zymarg-sort-select{
+	appearance:none;-webkit-appearance:none;
+	padding:8px 36px 8px 16px;
+	background:var(--z-surface-alt);
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text);cursor:pointer;
+	font-family:var(--z-font-body);
+	background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%23494455' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+	background-repeat:no-repeat;
+	background-position:right 8px center;
+}
+.zymarg-sort-select:focus{outline:none;border-color:var(--z-primary)}
+
+/* ===== Review cards ===== */
+.zymarg-feed{display:flex;flex-direction:column;gap:var(--z-stack)}
+.zymarg-review-card{
+	background:var(--z-surface);
+	padding:16px;
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius);
+	box-shadow:var(--z-shadow);
+	transition:box-shadow .3s;
+	position:relative; /* needed for three dot dropdown positioning */
+}
+.zymarg-review-card:hover{box-shadow:var(--z-shadow-hover)}
+
+/* Head row: author block + three dot menu */
+.zymarg-review-head{
+	display:flex;justify-content:space-between;
+	align-items:flex-start;gap:8px;
+	margin-bottom:12px;
+}
+.zymarg-review-author{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
+.zymarg-avatar{
+	width:40px;height:40px;flex-shrink:0;
+	border-radius:50%;
+	background:rgba(149,0,165,.12);
+	background:color-mix(in srgb, var(--z-primary) 14%, transparent);
+	color:var(--z-primary);
+	display:flex;align-items:center;justify-content:center;
+	font-family:var(--z-font-display);
+	font-weight:600;font-size:var(--z-fs-headline-sm);
+}
+.zymarg-review-meta{min-width:0}
+.zymarg-review-name-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.zymarg-reviewer-name{
+	font-family:var(--z-font-display);
+	font-size:var(--z-fs-headline-sm);
+	font-weight:600;color:var(--z-text);
+	margin:0;line-height:1.3;
+}
+.zymarg-review-date{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text-dim);
+	margin:0 0 4px;
+}
+/* Stars now sit below the date inside .zymarg-review-meta */
+.zymarg-review-meta .zymarg-stars{
+	display:inline-flex;
+	margin-top:2px;
+}
+
+/* ===== Three dot action menu ===== */
+.zymarg-card-actions{
+	position:relative;
+	flex-shrink:0;
+}
+.zymarg-btn-dots{
+	display:flex;align-items:center;justify-content:center;
+	width:32px;height:32px;
+	background:transparent;
+	border:none;
+	border-radius:50%;
+	color:var(--z-text-dim);
+	cursor:pointer;
+	transition:background-color .15s,color .15s;
+	padding:0;
+}
+.zymarg-btn-dots:hover{
+	background:var(--z-surface-alt);
+	color:var(--z-text);
+}
+.zymarg-btn-dots:focus-visible{
+	outline:2px solid var(--z-primary);
+	outline-offset:2px;
+}
+.zymarg-dots-dropdown{
+	position:absolute;
+	top:calc(100% + 4px);
+	right:0;
+	min-width:148px;
+	background:var(--z-surface);
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	box-shadow:0 8px 24px rgba(0,0,0,.1);
+	z-index:200;
+	/* Hidden by default — JS adds .is-open */
+	opacity:0;
+	pointer-events:none;
+	transform:translateY(-6px);
+	transition:opacity .15s,transform .15s;
+}
+.zymarg-dots-dropdown.is-open{
+	opacity:1;
+	pointer-events:auto;
+	transform:translateY(0);
+}
+.zymarg-dots-item{
+	display:flex;align-items:center;gap:8px;
+	width:100%;
+	padding:10px 14px;
+	background:transparent;
+	border:none;
+	font-family:var(--z-font-body);
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text);
+	cursor:pointer;
+	text-align:left;
+	transition:background-color .12s;
+	white-space:nowrap;
+}
+.zymarg-dots-item:hover{background:var(--z-surface-alt)}
+.zymarg-dots-item--report{color:var(--z-danger)}
+.zymarg-dots-item--report:hover{background:rgba(186,26,26,.08)}
+.zymarg-dots-item--reported{
+	color:var(--z-text-dim);
+	cursor:default;
+	opacity:.7;
+}
+.zymarg-dots-item--reported:hover{background:transparent}
+
+/* ===== Interaction bar (like / dislike) ===== */
+.zymarg-interaction-bar{
+	display:flex;
+	align-items:center;
+	padding-top:10px;
+	margin-top:10px;
+	border-top:1px solid var(--z-border);
+}
+.zymarg-vote-group{
+	display:flex;
+	align-items:center;
+	gap:6px;
+}
+.zymarg-btn-vote{
+	display:inline-flex;
+	align-items:center;justify-content:center;
+	width:34px;height:34px;
+	background:transparent;
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	color:var(--z-text-dim);
+	cursor:pointer;
+	padding:0;
+	transition:background-color .15s,color .15s,border-color .15s,transform .1s;
+	flex-shrink:0;
+}
+.zymarg-btn-vote:hover{
+	background:var(--z-surface-alt);
+	color:var(--z-text);
+}
+.zymarg-btn-vote:active{transform:scale(.92)}
+.zymarg-btn-vote:focus-visible{
+	outline:2px solid var(--z-primary);
+	outline-offset:2px;
+}
+/* Like active state — filled purple */
+.zymarg-btn-like.is-active{
+	background:rgba(149,0,165,.10);
+	background:color-mix(in srgb, var(--z-primary) 12%, transparent);
+	border-color:var(--z-primary);
+	color:var(--z-primary);
+}
+/* Dislike active state — filled muted grey */
+.zymarg-btn-dislike.is-active{
+	background:var(--z-surface-alt);
+	border-color:var(--z-border);
+	color:var(--z-text-dim);
+}
+.zymarg-vote-count{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-primary);
+	font-weight:600;
+	white-space:nowrap;
+}
+/* Dislike count uses muted colour, not primary */
+.zymarg-dislike-count{
+	color:var(--z-text-dim);
+}
+
+/* ===== Variation name (above stars) ===== */
+.zymarg-review-variation{
+	display:inline-block;
+	margin-top:3px;
+	margin-bottom:3px;
+	font-size:var(--z-fs-label);
+	font-weight:600;
+	letter-spacing:.04em;
+	text-transform:uppercase;
+	color:var(--z-primary);
+	background:rgba(149,0,165,.10);
+	background:color-mix(in srgb, var(--z-primary) 12%, transparent);
+	padding:2px 8px;
+	border-radius:var(--z-radius-pill);
+}
+.zymarg-review-title{
+	font-family:var(--z-font-display);
+	font-size:18px;font-weight:600;
+	color:var(--z-text);
+	margin:0 0 8px;line-height:1.3;
+}
+.zymarg-review-body{
+	font-size:var(--z-fs-body);
+	color:var(--z-text-dim);
+	margin:0 0 8px;line-height:1.5;
+}
+.zymarg-review-photos{
+	display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;
+}
+.zymarg-review-photo{
+	width:80px;height:80px;
+	object-fit:cover;
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	cursor:pointer;
+	transition:opacity .2s;
+}
+.zymarg-review-photo:hover{opacity:.8}
+
+/* ===== Store owner replies ===== */
+.zymarg-replies{
+	display:flex;flex-direction:column;gap:8px;
+	margin-top:12px;
+	padding-top:12px;
+	border-top:1px solid var(--z-border);
+}
+.zymarg-reply{
+	background:var(--z-surface-alt);
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	padding:10px 14px;
+}
+.zymarg-reply--owner{
+	background:rgba(149,0,165,.07);
+	background:color-mix(in srgb, var(--z-primary) 8%, transparent);
+	border-color:rgba(149,0,165,.28);
+	border-color:color-mix(in srgb, var(--z-primary) 30%, transparent);
+}
+.zymarg-reply-header{
+	display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+	margin-bottom:6px;
+}
+.zymarg-reply-author{
+	font-family:var(--z-font-display);
+	font-size:var(--z-fs-body-sm);
+	font-weight:600;
+	color:var(--z-text);
+}
+.zymarg-reply-badge{
+	display:inline-flex;align-items:center;
+	padding:2px 8px;
+	background:var(--z-primary);
+	color:var(--z-on-primary);
+	border-radius:var(--z-radius-pill);
+	font-size:10px;
+	font-weight:700;
+	letter-spacing:.04em;
+	text-transform:uppercase;
+}
+.zymarg-reply-date{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text-dim);
+	margin-left:auto;
+}
+.zymarg-reply-body{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text-dim);
+	margin:0;
+	line-height:1.5;
+}
+
+/* Reply form (shown to store owners only via JS capability check) */
+.zymarg-reply-form-wrap{
+	margin-top:10px;
+	padding-top:10px;
+	border-top:1px dashed var(--z-border);
+	display:none; /* shown by JS for eligible users */
+}
+.zymarg-reply-form-wrap.is-open{display:block}
+.zymarg-reply-form{display:flex;flex-direction:column;gap:8px}
+.zymarg-reply-textarea{
+	width:100%;
+	padding:8px 10px;
+	background:var(--z-surface);
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	font-family:var(--z-font-body);
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text);
+	resize:vertical;
+	min-height:72px;
+	transition:border-color .15s,box-shadow .15s;
+}
+.zymarg-reply-textarea:focus{
+	outline:none;
+	border-color:var(--z-primary);
+	box-shadow:0 0 0 2px rgba(79,0,208,.15);
+}
+.zymarg-reply-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zymarg-btn-reply-submit{
+	padding:7px 18px;
+	background:var(--z-primary);
+	color:var(--z-on-primary);
+	border:none;
+	border-radius:var(--z-radius-sm);
+	font-family:var(--z-font-display);
+	font-size:var(--z-fs-body-sm);
+	font-weight:600;
+	cursor:pointer;
+	transition:background-color .15s;
+}
+.zymarg-btn-reply-submit:hover{background:var(--z-primary-hover)}
+.zymarg-btn-reply-submit:disabled{opacity:.6;cursor:not-allowed}
+.zymarg-btn-reply-cancel{
+	padding:7px 14px;
+	background:transparent;
+	color:var(--z-text-dim);
+	border:1px solid var(--z-border);
+	border-radius:var(--z-radius-sm);
+	font-family:var(--z-font-body);
+	font-size:var(--z-fs-body-sm);
+	cursor:pointer;
+	transition:background-color .15s;
+}
+.zymarg-btn-reply-cancel:hover{background:var(--z-surface-alt)}
+.zymarg-reply-msg{font-size:var(--z-fs-body-sm);min-height:1.2em}
+.zymarg-reply-msg.is-error{color:var(--z-danger)}
+.zymarg-reply-msg.is-success{color:var(--z-success)}
+
+/* "Reply" toggle button on each card — only rendered for store owners */
+.zymarg-btn-reply-toggle{
+	display:inline-flex;align-items:center;gap:4px;
+	padding:4px 10px;
+	background:transparent;
+	color:var(--z-primary);
+	border:1px solid var(--z-primary);
+	border-radius:var(--z-radius-pill);
+	font-family:var(--z-font-body);
+	font-size:var(--z-fs-label);
+	font-weight:600;
+	cursor:pointer;
+	transition:background-color .15s,color .15s;
+	margin-top:8px;
+}
+.zymarg-btn-reply-toggle:hover{
+	background:var(--z-primary);
+	color:var(--z-on-primary);
+}
+
+/* ===== Report Abuse warning modal ===== */
+/* The modal is appended to document.body by JS, outside .zymarg-reviews-widget,
+ * so the widget's custom properties do not reach it. v1.1.13 declares its own
+ * brand palette on the overlay instead of hard-coding values inline. */
+.zymarg-report-modal-overlay{
+	--zm-surface:#ffffff;
+	--zm-text:#1a1a2e;
+	--zm-text-dim:#6c757d;
+	--zm-border:#dee2e6;
+	--zm-danger:#ba1a1a;
+	--zm-danger-hover:#931414;
+	--zm-warn-bg:#fff4e5;
+	--zm-warn-fg:#e65100;
+}
+[data-theme="dark"] .zymarg-report-modal-overlay{
+	--zm-surface:#1a1a2e;
+	--zm-text:#e8e8e8;
+	--zm-text-dim:#a0a0a0;
+	--zm-border:#3d3d5c;
+	--zm-danger:#e5484d;
+	--zm-danger-hover:#c93b40;
+	--zm-warn-bg:rgba(230,81,0,.18);
+	--zm-warn-fg:#ffb27a;
+}
+.zymarg-report-modal-overlay{
+	position:fixed;
+	inset:0;
+	z-index:9990;
+	background:rgba(0,0,0,.55);
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding:16px;
+	opacity:0;
+	transition:opacity .2s;
+	pointer-events:none;
+}
+.zymarg-report-modal-overlay:not([hidden]){
+	opacity:1;
+	pointer-events:auto;
+}
+.zymarg-report-modal-overlay[hidden]{
+	display:none !important;
+}
+.zymarg-report-modal{
+	background:var(--zm-surface);
+	border-radius:12px;
+	box-shadow:0 24px 64px rgba(0,0,0,.18);
+	padding:32px 28px 24px;
+	width:100%;
+	max-width:400px;
+	text-align:center;
+	transform:translateY(16px);
+	transition:transform .2s;
+	position:relative;
+}
+.zymarg-report-modal-overlay:not([hidden]) .zymarg-report-modal{
+	transform:translateY(0);
+}
+.zymarg-report-modal-icon{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	width:56px;height:56px;
+	border-radius:50%;
+	background:var(--zm-warn-bg);
+	color:var(--zm-warn-fg);
+	margin:0 auto 16px;
+}
+.zymarg-report-modal-icon svg{width:28px;height:28px;fill:currentColor}
+.zymarg-report-modal-title{
+	font-family:'Cabinet Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+	font-size:20px;
+	font-weight:700;
+	color:var(--zm-text);
+	margin:0 0 10px;
+	line-height:1.3;
+}
+.zymarg-report-modal-body{
+	font-size:14px;
+	color:var(--zm-text-dim);
+	line-height:1.6;
+	margin:0 0 24px;
+}
+.zymarg-report-modal-actions{
+	display:flex;
+	flex-direction:column;
+	gap:10px;
+}
+.zymarg-report-modal-btn{
+	display:block;
+	width:100%;
+	padding:11px 20px;
+	border-radius:6px;
+	font-family:'Cabinet Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+	font-size:16px;
+	font-weight:600;
+	cursor:pointer;
+	transition:background-color .15s,box-shadow .15s,transform .1s;
+	border:none;
+}
+.zymarg-report-modal-btn:active{transform:translateY(1px)}
+.zymarg-report-modal-btn--danger{
+	background:var(--zm-danger);
+	color:#fff;
+}
+.zymarg-report-modal-btn--danger:hover{background:var(--zm-danger-hover)}
+.zymarg-report-modal-btn--danger:disabled{opacity:.6;cursor:not-allowed}
+.zymarg-report-modal-btn--outline{
+	background:transparent;
+	color:var(--zm-text-dim);
+	border:1px solid var(--zm-border);
+}
+.zymarg-report-modal-btn--outline:hover{background:rgba(149,0,165,.06)}
+.zymarg-report-modal-msg{
+	font-size:14px;
+	min-height:1.2em;
+	margin-top:10px;
+}
+.zymarg-report-modal-msg.is-error{color:var(--zm-danger)}
+.zymarg-report-modal-msg.is-success{color:#16a34a}
+
+/* Mobile: modal full-width with breathing room */
+@media (max-width:479px){
+	.zymarg-report-modal{
+		padding:24px 18px 20px;
+	}
+}
+
+/* ===== Empty state ===== */
+.zymarg-empty{
+	padding:32px;
+	text-align:center;
+	background:var(--z-surface);
+	border:1px dashed var(--z-border);
+	border-radius:var(--z-radius);
+	color:var(--z-text-dim);
+}
+
+/* ===== Pagination ===== */
+.zymarg-pagination{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:var(--z-stack-lg)}
+.zymarg-pagination-count{
+	font-size:var(--z-fs-body-sm);
+	color:var(--z-text-dim);
+	text-align:center;
+}
+.zymarg-btn-load-more{
+	padding:12px 32px;
+	background:#b387fe;
+	color:#46108d;
+	border:none;
+	border-radius:var(--z-radius-pill);
+	font-family:var(--z-font-display);
+	font-size:var(--z-fs-headline-sm);
+	font-weight:600;cursor:pointer;
+	transition:box-shadow .2s,transform .1s,background-color .15s;
+}
+.zymarg-btn-load-more:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.zymarg-btn-load-more:active{transform:translateY(1px)}
+.zymarg-btn-load-more:disabled{opacity:.6;cursor:not-allowed}
+
+/* ===== Glass panel utility (kept for design parity) ===== */
+.zymarg-glass{
+	background:rgba(255,255,255,.85);
+	backdrop-filter:blur(8px);
+	-webkit-backdrop-filter:blur(8px);
+}
+
+/* ===== Responsive ===== */
+
+/* Mobile (≤767px): single column, stacked full-width.
+ * Force single-column even if Elementor injects its own grid CSS on the
+ * parent section. The !important beats Elementor's column-width rules
+ * without touching the editor markup. */
+@media (max-width:767px){
+	.zymarg-reviews-widget .zymarg-grid{
+		display:grid !important;
+		grid-template-columns:1fr !important;
+		width:100% !important;
+	}
+	.zymarg-reviews-widget .zymarg-col{
+		width:100% !important;
+		min-width:0 !important;
+		max-width:100% !important;
+		float:none !important;
+	}
+}
+
+/* Tablet + Desktop (≥768px): two-column layout with sticky left column. */
+@media (min-width:768px){
+	.zymarg-grid{
+		grid-template-columns:33% calc(67% - var(--zymarg-gap,24px));
+		align-items:start;
+	}
+	.zymarg-col-left{
+		position:sticky;
+		top:24px;
+		/* Ensure it doesn't exceed the viewport height and become unscrollable
+		 * if the left column itself is taller than the screen. */
+		max-height:calc(100vh - 48px);
+		overflow-y:auto;
+		/* Hide scrollbar visually but keep it functional */
+		scrollbar-width:none;
+	}
+	.zymarg-col-left::-webkit-scrollbar{display:none}
+}
+
+/* My Account: simple polish for our review buttons */
+.zymarg-review-btn-list .button{display:inline-block;text-align:center}
+.zymarg-review-btn{
+	background:var(--zymarg-primary,#9500a5)!important;
+	color:#fff!important;
+	border-color:var(--zymarg-primary,#9500a5)!important;
+}
+.zymarg-review-btn:hover{
+	background:var(--zymarg-primary-hover,#bd00d1)!important;
+	color:#fff!important;
+}
+
+/* ===== Mobile (≤640px) only: strip container padding, minimal gaps =====
+ * v1.1.12 - the summary and form cards carry no margin of their own; the space
+ * between them comes from the flex/grid gap tokens, so those are what shrink.
+ * 8px keeps the cards visually separate without restoring the original spacing. */
+@media (max-width:640px){
+	.zymarg-reviews-widget .zymarg-container{padding:0;gap:8px}
+	.zymarg-reviews-widget .zymarg-stack{gap:8px}
+	.zymarg-reviews-widget .zymarg-grid{gap:8px}
+	.zymarg-reviews-widget .zymarg-summary,
+	.zymarg-reviews-widget .zymarg-form{margin:0}
+
+	/* v1.1.18 - filters + sort stay on one line on mobile. */
+	.zymarg-reviews-widget .zymarg-filters{
+		flex-wrap:nowrap;gap:6px;padding:8px;
+	}
+	.zymarg-reviews-widget .zymarg-filter-group{
+		flex-wrap:nowrap;gap:6px;min-width:0;flex:1 1 auto;
+	}
+	.zymarg-reviews-widget .zymarg-filter-pill{
+		padding:6px 10px;font-size:.72rem;gap:3px;
+		min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+	}
+	.zymarg-reviews-widget .zymarg-filter-pill .zymarg-icon{font-size:14px}
+	.zymarg-reviews-widget .zymarg-sort{flex:0 0 auto;min-width:0}
+	.zymarg-reviews-widget .zymarg-sort-select{
+		padding:6px 22px 6px 8px;font-size:.72rem;
+		background-position:right 4px center;
+		max-width:112px;text-overflow:ellipsis;
+	}
+}
+
+/* ===== v1.1.17 — Review media tiles, customer media strip, gallery viewer ===== */
+
+/* Tiles inside review cards (now buttons, not bare <img>) */
+.zymarg-review-media{
+	position:relative;display:block;padding:0;overflow:hidden;
+	width:80px;height:80px;flex:0 0 auto;
+	border:1px solid var(--z-border);border-radius:var(--z-radius-sm);
+	background:var(--z-surface-alt);cursor:pointer;
+	transition:opacity .2s,transform .2s;
+}
+.zymarg-review-media:hover{opacity:.85;transform:translateY(-1px)}
+.zymarg-review-media:focus-visible{outline:2px solid var(--z-primary);outline-offset:2px}
+.zymarg-review-media .zymarg-review-photo{width:100%;height:100%;border:0;border-radius:0;display:block}
+.zymarg-review-photo--blank{
+	display:block;width:100%;height:100%;
+	background:linear-gradient(135deg,var(--z-surface-alt),var(--z-track));
+}
+.zymarg-review-media--video::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.zymarg-media-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.zymarg-media-play svg{width:26px;height:26px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+
+/* Customer media strip above the feed */
+.zymarg-media-strip{
+	padding:12px;margin-bottom:4px;
+	border:1px solid var(--z-border);border-radius:var(--z-radius);
+	background:var(--z-surface);
+}
+.zymarg-media-strip__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.zymarg-media-strip__title{margin:0;font-size:var(--z-fs-body,.95rem);font-weight:700;color:var(--z-text)}
+.zymarg-media-strip__all{
+	background:none;border:0;padding:0;cursor:pointer;
+	font-size:.82rem;font-weight:700;color:var(--z-primary);
+}
+.zymarg-media-strip__all:hover{color:var(--z-primary-hover);text-decoration:none}
+.zymarg-media-strip__row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.zymarg-media-strip__tile{
+	position:relative;flex:0 0 auto;width:72px;height:72px;padding:0;overflow:hidden;cursor:pointer;
+	border:1px solid var(--z-border);border-radius:var(--z-radius-sm);background:var(--z-surface-alt);
+	transition:transform .2s,border-color .2s;
+}
+.zymarg-media-strip__tile:hover{transform:translateY(-2px);border-color:var(--z-primary)}
+.zymarg-media-strip__tile:focus-visible{outline:2px solid var(--z-primary);outline-offset:2px}
+.zymarg-media-strip__tile img{width:100%;height:100%;object-fit:cover;display:block}
+.zymarg-media-strip__tile--more{
+	display:flex;align-items:center;justify-content:center;
+	font-weight:700;font-size:.9rem;color:var(--z-primary);background:var(--z-surface-alt);
+}
+.zymarg-media-strip__badge{
+	position:absolute;left:4px;bottom:4px;
+	display:flex;align-items:center;justify-content:center;
+	width:20px;height:20px;border-radius:50%;
+	font-size:.6rem;font-weight:700;letter-spacing:.02em;
+	color:var(--z-on-primary);background:var(--z-primary);
+	box-shadow:0 0 0 2px var(--z-surface);
+}
+
+/* ===== Gallery viewer ===== */
+.zymarg-gallery-overlay{
+	position:fixed;inset:0;z-index:100000;
+	display:flex;align-items:center;justify-content:center;
+	padding:24px;background:rgba(10,8,14,.82);backdrop-filter:blur(3px);
+}
+.zymarg-gallery-overlay[hidden]{display:none}
+.zymarg-gallery{
+	display:flex;flex-direction:column;width:min(1100px,100%);max-height:100%;overflow:hidden;
+	border-radius:var(--z-radius);background:var(--z-surface);color:var(--z-text);
+	box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.zymarg-gallery__head{
+	display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+	padding:12px 16px;border-bottom:1px solid var(--z-border);
+}
+.zymarg-gallery__title{margin:0;font-size:1rem;font-weight:800;color:var(--z-text);flex:1 1 auto}
+.zymarg-gallery__count{font-weight:400;color:var(--z-text-dim)}
+.zymarg-gallery__select{
+	padding:6px 10px;font-size:.82rem;color:var(--z-text);
+	border:1px solid var(--z-border);border-radius:var(--z-radius-pill);background:var(--z-surface-alt);cursor:pointer;
+}
+.zymarg-gallery__close{
+	display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;cursor:pointer;
+	border:1px solid var(--z-border);border-radius:50%;background:var(--z-surface-alt);color:var(--z-text);
+}
+.zymarg-gallery__close:hover{background:var(--z-primary);color:var(--z-on-primary);border-color:var(--z-primary)}
+.zymarg-gallery__body{display:flex;flex:1 1 auto;min-height:0}
+.zymarg-gallery__stage{
+	position:relative;flex:1 1 auto;min-width:0;
+	display:flex;align-items:center;justify-content:center;
+	background:#0d0b12;
+}
+.zymarg-gallery__stage img,.zymarg-gallery__stage video{max-width:100%;max-height:60vh;display:block;object-fit:contain}
+.zymarg-gallery__nav{
+	position:absolute;top:50%;transform:translateY(-50%);
+	display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;cursor:pointer;
+	border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#111;
+}
+.zymarg-gallery__nav:hover{background:#fff}
+.zymarg-gallery__nav--prev{left:12px}
+.zymarg-gallery__nav--next{right:12px}
+.zymarg-gallery__nav svg{width:22px;height:22px}
+.zymarg-gallery__side{
+	flex:0 0 300px;padding:16px;overflow-y:auto;border-left:1px solid var(--z-border);background:var(--z-surface);
+}
+.zymarg-gallery__author{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.zymarg-gallery__avatar{
+	display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+	width:36px;height:36px;border-radius:50%;
+	font-size:.78rem;font-weight:700;color:var(--z-on-primary);background:var(--z-primary);
+}
+.zymarg-gallery__name{font-weight:700;font-size:.92rem;color:var(--z-text);line-height:1.2}
+.zymarg-gallery__date{font-size:.76rem;color:var(--z-text-dim)}
+.zymarg-gallery__stars{display:flex;gap:2px;margin-bottom:8px}
+.zymarg-gallery__stars svg{width:15px;height:15px}
+.zymarg-gallery__stars .zymarg-gallery__star--on{color:var(--z-star)}
+.zymarg-gallery__stars .zymarg-gallery__star--off{color:var(--z-star-empty)}
+.zymarg-gallery__variation{
+	display:inline-block;margin-bottom:8px;padding:3px 8px;
+	font-size:.72rem;font-weight:600;color:var(--z-text-dim);
+	border:1px solid var(--z-border);border-radius:var(--z-radius-pill);background:var(--z-surface-alt);
+}
+.zymarg-gallery__reviewtitle{margin:0 0 4px;font-size:.9rem;font-weight:700;color:var(--z-text)}
+.zymarg-gallery__body-text{margin:0 0 10px;font-size:.86rem;line-height:1.5;color:var(--z-text-dim)}
+.zymarg-gallery__meta{display:flex;align-items:center;gap:10px;font-size:.76rem;color:var(--z-text-dim)}
+.zymarg-gallery__verified{color:var(--z-success);font-weight:700}
+.zymarg-gallery__strip{
+	display:flex;gap:8px;padding:10px 16px;overflow-x:auto;
+	border-top:1px solid var(--z-border);background:var(--z-surface);
+}
+.zymarg-gallery__thumb{
+	position:relative;flex:0 0 auto;width:56px;height:56px;padding:0;overflow:hidden;cursor:pointer;
+	border:2px solid transparent;border-radius:var(--z-radius-sm);background:var(--z-surface-alt);
+}
+.zymarg-gallery__thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.zymarg-gallery__thumb.is-active{border-color:var(--z-primary)}
+.zymarg-gallery__empty{padding:24px;text-align:center;font-size:.88rem;color:var(--z-text-dim)}
+
+@media (max-width:900px){
+	.zymarg-gallery__body{flex-direction:column}
+	.zymarg-gallery__side{flex:1 1 auto;border-left:0;border-top:1px solid var(--z-border);max-height:32vh}
+	.zymarg-gallery__stage img,.zymarg-gallery__stage video{max-height:42vh}
+}
+@media (max-width:640px){
+	.zymarg-gallery-overlay{padding:0}
+	.zymarg-gallery{width:100%;height:100%;max-height:100%;border-radius:0}
+	.zymarg-gallery__head{padding:10px 12px}
+	.zymarg-gallery__title{font-size:.9rem;flex:1 1 100%}
+	.zymarg-gallery__side{padding:12px}
+	.zymarg-media-strip{padding:10px}
+	.zymarg-media-strip__tile{width:62px;height:62px}
+	.zymarg-review-media{width:68px;height:68px}
+}
+
+
+/* ------------------------------------------------------------------
+ * Interactions (1.0.4)
+ * ---------------------------------------------------------------- */
+
+/* Shown when a guest clicks a reaction button while guest mode is "prompt". */
+.zymarg-vote-note{
+	margin-left:10px;
+	font-size:.82rem;
+	color:var(--color-text-muted,#534152);
+	align-self:center;
+}
+
+/* Customer replies sit below the pinned seller replies and are visually
+   lighter, so the store's answer stays the one that reads first. */
+.zymarg-replies .zymarg-reply + .zymarg-reply{margin-top:8px}
+.zymarg-reply:not(.zymarg-reply--owner){
+	border-left:2px solid var(--color-outline-variant,#d8bfd3);
+	background:transparent;
+}
+
+/* "Write a Review" call to action on the My Account order screen. The link
+   itself carries WooCommerce's own .button class, so only spacing is set. */
+.zymarg-review-cta{margin:8px 0 0}
+.zymarg-review-cta__done{
+	font-size:.85rem;
+	color:var(--color-text-muted,#534152);
+}
